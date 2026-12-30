@@ -79,3 +79,6 @@ temp/
 Thumbs.db
 ehthumbs.db
 desktop.ini
+
+backend/target/
+target/
