@@ -1,0 +1,5 @@
+com\studentclaim\profile\ProfileControllerTest.class
+com\studentclaim\matching\MatchingControllerTest.class
+com\studentclaim\health\HealthControllerTest.class
+com\studentclaim\matching\EligibilityRuleEngineTest.class
+com\studentclaim\auth\AuthControllerTest.class
