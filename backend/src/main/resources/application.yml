@@ -1,6 +1,16 @@
-spring:
+﻿spring:
   application:
     name: studentclaim-backend
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/studentclaim
+    username: postgres
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
 
 server:
   port: ${PORT:4000}

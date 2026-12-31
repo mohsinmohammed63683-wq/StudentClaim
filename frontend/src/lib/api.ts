@@ -67,6 +67,10 @@ export type ProfileSubmitPayload = Omit<
 
 export type MatchBucket = 'ELIGIBLE' | 'NEEDS_VERIFICATION' | 'NOT_ELIGIBLE';
 
+export type VerificationStatus = 'VERIFIED' | 'DRAFT' | 'UNVERIFIED';
+
+export type SourceType = 'STATE_SSP' | 'QUOTA_RELIEF' | 'CENTRAL_NSP_AICTE' | 'PRIVATE_CSR';
+
 export interface EvaluatedRule {
   id: string;
   field: string;
@@ -91,14 +95,16 @@ export interface MatchResult {
   scholarshipCode: string;
   name: string;
   providerName: string;
-  sourceType: 'STATE_SSP' | 'QUOTA_RELIEF' | 'CENTRAL_NSP_AICTE' | 'PRIVATE_CSR';
+  sourceType: SourceType;
   benefitType: string;
   benefitSummary: string;
   estimatedAmountMinInr: number | null;
   estimatedAmountMaxInr: number | null;
   applicationStatus: 'OPEN' | 'CLOSING_SOON' | 'UPCOMING' | 'CLOSED';
+  verificationStatus?: VerificationStatus;
   applicationCloseDate: string | null;
-  officialPortalUrl: string;
+  officialUrl?: string | null;
+  officialPortalUrl?: string | null;
   lastVerifiedAt: string;
   sampleNote: string;
   status: MatchBucket;
@@ -108,6 +114,71 @@ export interface MatchResult {
   missingFields: EvaluatedRule[];
   documentReadiness: DocumentReadiness[];
   exclusionWarnings: ExclusionWarning[];
+}
+
+export interface ScholarshipSummary {
+  code: string;
+  academicYear: string;
+  name: string;
+  providerName: string;
+  sourceType: SourceType;
+  benefitType: string;
+  benefitSummary: string;
+  estimatedAmountMinInr?: number | null;
+  estimatedAmountMaxInr?: number | null;
+  applicationStatus: 'OPEN' | 'CLOSING_SOON' | 'UPCOMING' | 'CLOSED';
+  verificationStatus?: VerificationStatus;
+  applicationCloseDate: string | null;
+  officialUrl?: string | null;
+  officialPortalUrl?: string | null;
+  lastVerifiedAt?: string;
+  sampleNote: string;
+}
+
+export interface RuleLeafNode {
+  id: string;
+  field: string;
+  operator: string;
+  value: unknown;
+  label: string;
+  wizardSection: string;
+}
+
+export interface RuleGroupNode {
+  id: string;
+  op: 'ALL' | 'ANY' | 'NOT';
+  rules: RuleNode[];
+}
+
+export type RuleNode = RuleLeafNode | RuleGroupNode;
+
+export interface DocumentRequirement {
+  documentCode: string;
+  label: string;
+  mandatory: boolean;
+  readinessField: string | null;
+}
+
+export interface ScholarshipDetail {
+  code: string;
+  academicYear: string;
+  name: string;
+  providerName: string;
+  sourceType: SourceType;
+  benefitType: string;
+  benefitSummary: string;
+  estimatedAmountMinInr: number | null;
+  estimatedAmountMaxInr: number | null;
+  applicationStatus: 'OPEN' | 'CLOSING_SOON' | 'UPCOMING' | 'CLOSED';
+  verificationStatus?: VerificationStatus;
+  applicationCloseDate: string | null;
+  officialUrl?: string | null;
+  officialPortalUrl?: string | null;
+  lastVerifiedAt: string;
+  sampleNote: string;
+  ruleTree: RuleNode;
+  documents: DocumentRequirement[];
+  exclusions: ExclusionWarning[];
 }
 
 export interface MatchesResponse {
@@ -213,4 +284,12 @@ export function fetchMatches(): Promise<MatchesResponse> {
 
 export function recomputeMatches(): Promise<MatchesResponse> {
   return requestJson<MatchesResponse>('/matches/recompute', { method: 'POST' });
+}
+
+export function fetchScholarships(): Promise<ScholarshipSummary[]> {
+  return requestJson<ScholarshipSummary[]>('/scholarships');
+}
+
+export function fetchScholarshipDetail(code: string): Promise<ScholarshipDetail> {
+  return requestJson<ScholarshipDetail>(`/scholarships/${encodeURIComponent(code)}`);
 }

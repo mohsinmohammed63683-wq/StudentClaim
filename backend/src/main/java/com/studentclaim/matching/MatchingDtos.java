@@ -1,8 +1,10 @@
 package com.studentclaim.matching;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.studentclaim.scholarships.ScholarshipCatalogDtos.ApplicationStatus;
 import com.studentclaim.scholarships.ScholarshipCatalogDtos.ExclusionWarning;
 import com.studentclaim.scholarships.ScholarshipCatalogDtos.SourceType;
+import com.studentclaim.scholarships.ScholarshipCatalogDtos.VerificationStatus;
 import java.util.List;
 
 public final class MatchingDtos {
@@ -44,6 +46,7 @@ public final class MatchingDtos {
             Integer estimatedAmountMinInr,
             Integer estimatedAmountMaxInr,
             ApplicationStatus applicationStatus,
+            VerificationStatus verificationStatus,
             String applicationCloseDate,
             String officialPortalUrl,
             String lastVerifiedAt,
@@ -54,7 +57,13 @@ public final class MatchingDtos {
             List<EvaluatedRule> failedRules,
             List<EvaluatedRule> missingFields,
             List<DocumentReadiness> documentReadiness,
-            List<ExclusionWarning> exclusionWarnings) {}
+            List<ExclusionWarning> exclusionWarnings) {
+
+        @JsonProperty("officialUrl")
+        public String officialUrl() {
+            return officialPortalUrl;
+        }
+    }
 
     public record MatchesResponse(
             String academicYear,

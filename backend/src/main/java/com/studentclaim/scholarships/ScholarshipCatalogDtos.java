@@ -1,5 +1,6 @@
 package com.studentclaim.scholarships;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -19,6 +20,12 @@ public final class ScholarshipCatalogDtos {
         CLOSING_SOON,
         UPCOMING,
         CLOSED
+    }
+
+    public enum VerificationStatus {
+        VERIFIED,
+        DRAFT,
+        UNVERIFIED
     }
 
     public enum RuleOperator {
@@ -67,13 +74,20 @@ public final class ScholarshipCatalogDtos {
             Integer estimatedAmountMinInr,
             Integer estimatedAmountMaxInr,
             ApplicationStatus applicationStatus,
+            VerificationStatus verificationStatus,
             LocalDate applicationCloseDate,
             String officialPortalUrl,
             String lastVerifiedAt,
             String sampleNote,
             RuleNode ruleTree,
             List<DocumentRequirement> documents,
-            List<ExclusionWarning> exclusions) {}
+            List<ExclusionWarning> exclusions) {
+
+        @JsonProperty("officialUrl")
+        public String officialUrl() {
+            return officialPortalUrl;
+        }
+    }
 
     public record ScholarshipSummary(
             String code,
@@ -83,8 +97,18 @@ public final class ScholarshipCatalogDtos {
             SourceType sourceType,
             String benefitType,
             String benefitSummary,
+            Integer estimatedAmountMinInr,
+            Integer estimatedAmountMaxInr,
             ApplicationStatus applicationStatus,
+            VerificationStatus verificationStatus,
             String applicationCloseDate,
             String officialPortalUrl,
-            String sampleNote) {}
+            String lastVerifiedAt,
+            String sampleNote) {
+
+        @JsonProperty("officialUrl")
+        public String officialUrl() {
+            return officialPortalUrl;
+        }
+    }
 }

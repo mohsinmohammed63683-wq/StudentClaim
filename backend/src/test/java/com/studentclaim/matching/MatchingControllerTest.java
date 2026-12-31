@@ -85,11 +85,22 @@ class MatchingControllerTest {
                         org.hamcrest.Matchers.hasItems(
                                 "SSP_KA_BC_FEE_CONCESSION",
                                 "SSP_KA_VIDYASIRI",
-                                "AICTE_PRAGATI_GIRLS")))
+                                "AICTE_PRAGATI_GIRLS",
+                                "INFOSYS_STEM_STARS")))
+                .andExpect(jsonPath("$.eligible[?(@.scholarshipCode=='INFOSYS_STEM_STARS')].officialUrl").value(
+                        org.hamcrest.Matchers.contains("https://www.infosys.org/infosys-foundation.html")))
+                .andExpect(jsonPath("$.eligible[?(@.scholarshipCode=='INFOSYS_STEM_STARS')].verificationStatus").value(
+                        org.hamcrest.Matchers.contains("DRAFT")))
                 .andExpect(jsonPath("$.needsVerification[*].scholarshipCode").value(
-                        org.hamcrest.Matchers.hasItem("CSR_KA_ENGG_MERIT")))
+                        org.hamcrest.Matchers.hasItems(
+                                "CSR_KA_ENGG_MERIT",
+                                "TATA_TRUSTS_MEANS_GRANT",
+                                "SITARAM_JINDAL_FOUNDATION_ENGG",
+                                "OPJEMS_ENGG")))
                 .andExpect(jsonPath("$.notEligible[*].scholarshipCode").value(
-                        org.hamcrest.Matchers.hasItem("SSP_KA_SC_ST_PMS")));
+                        org.hamcrest.Matchers.hasItems(
+                                "SSP_KA_SC_ST_PMS",
+                                "ADITYA_BIRLA_SCHOLARSHIP_ENGG")));
 
         mockMvc.perform(post("/api/v1/matches/recompute").cookie(sessionCookie))
                 .andExpect(status().isOk())

@@ -13,6 +13,7 @@ import com.studentclaim.scholarships.ScholarshipCatalogDtos.RuleLeaf;
 import com.studentclaim.scholarships.ScholarshipCatalogDtos.RuleOperator;
 import com.studentclaim.scholarships.ScholarshipCatalogDtos.ScholarshipRecord;
 import com.studentclaim.scholarships.ScholarshipCatalogDtos.SourceType;
+import com.studentclaim.scholarships.ScholarshipCatalogDtos.VerificationStatus;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
@@ -77,6 +78,7 @@ class EligibilityRuleEngineTest {
                 10000,
                 20000,
                 ApplicationStatus.OPEN,
+                VerificationStatus.DRAFT,
                 LocalDate.of(2027, 3, 1),
                 "https://example.org",
                 "2026-12-30",

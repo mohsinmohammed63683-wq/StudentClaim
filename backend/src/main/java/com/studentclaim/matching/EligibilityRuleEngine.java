@@ -46,6 +46,7 @@ public class EligibilityRuleEngine {
                 scholarship.estimatedAmountMinInr(),
                 scholarship.estimatedAmountMaxInr(),
                 scholarship.applicationStatus(),
+                scholarship.verificationStatus(),
                 scholarship.applicationCloseDate() != null ? scholarship.applicationCloseDate().toString() : null,
                 scholarship.officialPortalUrl(),
                 scholarship.lastVerifiedAt(),
@@ -110,7 +111,7 @@ public class EligibilityRuleEngine {
                 }
             } else {
                 passed.addAll(child.passed());
-                if (combined != RuleEval.PASS) {
+                if (combined == RuleEval.FAIL) {
                     failed.addAll(child.failed());
                 }
                 if (combined == RuleEval.UNKNOWN) {
