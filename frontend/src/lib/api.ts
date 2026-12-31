@@ -1,5 +1,4 @@
-const API_BASE_URL = '[https://studentclaim-1.onrender.com/api/v1](https://studentclaim-1.onrender.com/api/v1)';
-
+const API_BASE_URL = 'https://studentclaim-1.onrender.com/api/v1';
 export interface HealthResponse {
   status: string;
   service: string;
