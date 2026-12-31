@@ -64,10 +64,11 @@ public class AuthController {
     }
 
     private ResponseCookie buildSessionCookie(String value, Duration maxAge) {
+        boolean secure = authService.isCookieSecure();
         return ResponseCookie.from(AuthService.SESSION_COOKIE_NAME, value)
                 .httpOnly(true)
-                .secure(authService.isCookieSecure())
-                .sameSite("Lax")
+                .secure(secure)
+                .sameSite(secure ? "None" : "Lax")
                 .path("/")
                 .maxAge(maxAge)
                 .build();
